@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividade 1: o que falta</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --muted:#5f5f5a; --card:#fff; --line:#dcdcd4; --accent:#1f5fbf; --ok:#1b7a3d; --code:#f0f0ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --fg:#ececea; --muted:#a3a39d; --card:#202225; --line:#383a3e; --accent:#7aa7ee; --ok:#5fcf86; --code:#2a2c30; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .bar { height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
+  .bar > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .count { color:var(--muted); font-size:.9rem; margin:6px 0 20px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 14px; }
+  .step.done { border-color:var(--ok); }
+  .step.done h2 { text-decoration:line-through; color:var(--muted); }
+  .head { display:flex; gap:10px; align-items:flex-start; }
+  .head input { width:20px; height:20px; margin-top:4px; flex:none; accent-color:var(--ok); }
+  h2 { font-size:1.08rem; margin:0; }
+  .tag { font-size:.78rem; color:var(--muted); margin-top:2px; }
+  .body { margin:10px 0 0 30px; }
+  .body p { margin:6px 0; }
+  .body ul { margin:6px 0; padding-left:20px; }
+  pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; white-space:pre-wrap; word-break:break-word; font:.85rem/1.5 ui-monospace, Consolas, monospace; }
+  button { font:inherit; font-size:.85rem; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; padding:3px 10px; cursor:pointer; }
+  button:hover { background:var(--accent); color:var(--bg); }
+  code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.88em; }
+  .note { color:var(--muted); font-size:.9rem; }
+  .reset { margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Atividade 1: o que falta fazer</h1>
+  <p class="sub">Entrega no Moodle até 30/11/2026, 23h59. Marque cada passo ao terminar: a marcação fica salva neste navegador.</p>
+  <div class="bar"><div id="fill"></div></div>
+  <p class="count" id="count"></p>
+
+  <section class="step" data-id="1">
+    <div class="head"><input type="checkbox" id="c1"><div><h2><label for="c1">Pedir a revisão da v2 ao Claude Code</label></h2><div class="tag">opcional, mas é a evidência que falta · 10 min</div></div></div>
+    <div class="body">
+      <p>Abra o terminal na raiz do kit (<code>repo_alunos_d13_esia</code>), inicie o Claude Code e cole o pedido abaixo. Ele não altera arquivos.</p>
+      <pre id="p1">Leia entregas/rafael/atividade-1/especificacao-v2.md e caso/regras.md. Aponte critérios que outra pessoa não conseguiria conferir e regras que a especificação contradiz. Separe problema confirmado de sugestão. Não altere arquivos.</pre>
+      <button data-copy="p1">Copiar pedido</button>
+      <p>Depois, cole a resposta em <code>evidencias.md</code>, numa seção nova. Anote também o modelo exibido no Claude Code. Sem acesso ao Claude Code, escreva "inspeção manual" e deixe como está.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="2">
+    <div class="head"><input type="checkbox" id="c2"><div><h2><label for="c2">Decidir o que aceitar da revisão</label></h2><div class="tag">10 min</div></div></div>
+    <div class="body">
+      <p>Para cada problema que a revisão apontar, decida: aceitar, rejeitar ou desnecessário. Se aceitar, corrija a <code>especificacao-v2.md</code>.</p>
+      <p>Confira também as duas sugestões já escritas em <code>historico.md</code> (a aceita e a rejeitada). Troque pelas que você realmente decidiu, se forem outras.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="3">
+    <div class="head"><input type="checkbox" id="c3"><div><h2><label for="c3">Material simulado: mantido, nada a trocar</label></h2><div class="tag">decisão tomada · 2 min só para conferir as marcas</div></div></div>
+    <div class="body">
+      <p>Você decidiu manter a v1 e a devolutiva simuladas, como o plano B permite. Basta confirmar que a simulação está declarada nos três lugares:</p>
+      <ul>
+        <li><code>especificacao-v1.md</code>: título "SIMULAÇÃO" e a origem (rascunho C de <code>apoio/contingencia.md</code>);</li>
+        <li><code>evidencias.md</code>, seção 1: "Devolutiva do colega (SIMULAÇÃO)";</li>
+        <li><code>historico.md</code>: "Devolutiva simulada, sem colega" na linha da v2.</li>
+      </ul>
+      <p class="note">Os três já estão assim. Marque o passo como feito.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="4">
+    <div class="head"><input type="checkbox" id="c4"><div><h2><label for="c4">Medir se v2 e histórico cabem em 2 páginas</label></h2><div class="tag">5 min</div></div></div>
+    <div class="body">
+      <p>Abra <code>especificacao-v2.md</code> e <code>historico.md</code> juntos num visualizador de Markdown ou no Word e veja quantas páginas dão. Se passar de 2, corte texto da v2, não critérios.</p>
+      <p class="note">A v1 e as evidências são anexos e não contam.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="5">
+    <div class="head"><input type="checkbox" id="c5"><div><h2><label for="c5">Conferir o critério de pronto</label></h2><div class="tag">10 min</div></div></div>
+    <div class="body">
+      <ul>
+        <li>a v2 tem objetivo, entradas, limites, formato de saída e critérios;</li>
+        <li>cada critério diz entrada, resultado esperado e como conferir;</li>
+        <li>um critério é de fronteira (C2);</li>
+        <li>há 2 partes, com entrada, saída, critério e a coluna "Depende de" preenchida;</li>
+        <li>o histórico liga 1 mudança a um ponto da devolutiva e à conferência;</li>
+        <li>o histórico tem 1 sugestão da IA aceita e 1 rejeitada, com motivo;</li>
+        <li>v2 e histórico cabem em 2 páginas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" data-id="6">
+    <div class="head"><input type="checkbox" id="c6"><div><h2><label for="c6">Compactar a pasta em .zip</label></h2><div class="tag">2 min</div></div></div>
+    <div class="body">
+      <p>No PowerShell, na raiz do kit. Compacte só a pasta <code>atividade-1</code>, sem este arquivo HTML.</p>
+      <pre id="p6">Compress-Archive -Path entregas\rafael\atividade-1 -DestinationPath entregas\rafael\atividade-1.zip -Force</pre>
+      <button data-copy="p6">Copiar comando</button>
+      <p>Abra o .zip e confirme os 4 arquivos: <code>especificacao-v1.md</code>, <code>especificacao-v2.md</code>, <code>historico.md</code> e <code>evidencias.md</code>.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="7">
+    <div class="head"><input type="checkbox" id="c7"><div><h2><label for="c7">Enviar no Moodle</label></h2><div class="tag">até 30/11/2026, 23h59</div></div></div>
+    <div class="body">
+      <p>Na tarefa "Atividade 1: especificação revisada" da disciplina, anexe o <code>atividade-1.zip</code> e envie.</p>
+    </div>
+  </section>
+
+  <button class="reset" id="reset">Limpar marcações</button>
+</main>
+
+<script>
+(function () {
+  var KEY = "d13-atividade1-passos";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+
+  function save() {
+    var s = {};
+    boxes.forEach(function (b) { s[b.id] = b.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.closest(".step").classList.toggle("done", b.checked);
+      if (b.checked) done++;
+    });
+    document.getElementById("fill").style.width = (100 * done / boxes.length) + "%";
+    document.getElementById("count").textContent = done + " de " + boxes.length + " passos feitos";
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function () { save(); render(); });
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+      var old = btn.textContent;
+      function ok() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = old; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { btn.textContent = "Selecione e copie"; });
+      } else { btn.textContent = "Selecione e copie"; }
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    save(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
