@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividade 2: o que falta</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --muted:#5f5f5a; --card:#fff; --line:#dcdcd4; --accent:#1f5fbf; --ok:#1b7a3d; --warn:#a15c00; --code:#f0f0ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --fg:#ececea; --muted:#a3a39d; --card:#202225; --line:#383a3e; --accent:#7aa7ee; --ok:#5fcf86; --warn:#e0a24a; --code:#2a2c30; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h3 { font-size:1.05rem; margin:28px 0 10px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .bar { height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
+  .bar > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .count { color:var(--muted); font-size:.9rem; margin:6px 0 20px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 14px; }
+  .step.done { border-color:var(--ok); }
+  .step.done h2 { text-decoration:line-through; color:var(--muted); }
+  .head { display:flex; gap:10px; align-items:flex-start; }
+  .head input { width:20px; height:20px; margin-top:4px; flex:none; accent-color:var(--ok); }
+  h2 { font-size:1.08rem; margin:0; }
+  .tag { font-size:.78rem; color:var(--muted); margin-top:2px; }
+  .body { margin:10px 0 0 30px; }
+  .body p { margin:6px 0; }
+  .body ul { margin:6px 0; padding-left:20px; }
+  pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; white-space:pre-wrap; word-break:break-word; font:.85rem/1.5 ui-monospace, Consolas, monospace; }
+  button { font:inherit; font-size:.85rem; border:1px solid var(--accent); background:transparent; color:var(--accent); border-radius:6px; padding:3px 10px; cursor:pointer; }
+  button:hover { background:var(--accent); color:var(--bg); }
+  code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.88em; }
+  .note { color:var(--muted); font-size:.9rem; }
+  .warn { color:var(--warn); font-size:.9rem; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; background:var(--card); }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  td.s { white-space:nowrap; font-weight:600; }
+  td.s.ok { color:var(--ok); }
+  td.s.pend { color:var(--warn); }
+  .reset { margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Atividade 2: o que falta fazer</h1>
+  <p class="sub">Conjunto final de artefatos · entrega no Moodle até 30/11/2026, 23h59. Marque cada passo ao terminar: a marcação fica salva neste navegador.</p>
+  <div class="bar"><div id="fill"></div></div>
+  <p class="count" id="count"></p>
+
+  <section class="step" data-id="1">
+    <div class="head"><input type="checkbox" id="c1"><div><h2><label for="c1">Ler o que já está pronto</label></h2><div class="tag">4 de 6 itens feitos · 15 min</div></div></div>
+    <div class="body">
+      <p>Abra cada arquivo em <code>entregas/rafael/atividade-2/</code> e confirme que concorda com o texto. O que o Claude Code escreveu é rascunho: você decide o que fica.</p>
+      <ul>
+        <li><code>especificacao.md</code>: é a v3, com a seção "Técnica escolhida" no fim;</li>
+        <li><code>contexto.md</code>: 4 condições, tamanhos reais, qualidade registrada pelo professor, tempo e consumo em N/D;</li>
+        <li><code>historico.md</code> e as pastas <code>v1/</code>, <code>v2/</code>, <code>v3/</code>;</li>
+        <li><code>verificacao.md</code>: três casos, antes e depois, com 4 execuções reais.</li>
+      </ul>
+      <p class="note">Confira em especial: as duas sugestões da IA no histórico (uma aceita, uma não aplicada) e o modelo declarado em <code>verificacao.md</code>.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="2">
+    <div class="head"><input type="checkbox" id="c2"><div><h2><label for="c2">Decidir o teste do corte da decomposição</label></h2><div class="tag">decidido: rodar de verdade · feito</div></div></div>
+    <div class="body">
+      <p>O modelo de decomposição pede um "teste do corte": duas unidades executadas por outro grupo. Você escolhe:</p>
+      <ul>
+        <li><b>Rodar de verdade:</b> o Claude Code executa duas unidades com um subagente e registra as saídas e a lacuna da passagem;</li>
+        <li><b>N/D com motivo:</b> escreva que não houve outro grupo nem execução.</li>
+      </ul>
+      <p class="note">A segunda opção é mais rápida e honesta. A primeira dá evidência para a nota de "partes se conectam".</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="3">
+    <div class="head"><input type="checkbox" id="c3"><div><h2><label for="c3">Revisar <code>decomposicao.md</code> e o teste do corte</label></h2><div class="tag">escrito e testado · 10 min para revisar</div></div></div>
+    <div class="body">
+      <p>O Claude Code já escreveu a decomposição (3 unidades) e executou U1 e U2 em subagentes. Leia o arquivo e as saídas <code>u1-saida.md</code> e <code>u2-saida.md</code>. A seção "Teste do corte" registra o que vazou: o departamento de quem tem o papel supervisão e R1 a R3 que não chegaram a U2. Se quiser refazer, o pedido original está abaixo.</p>
+      <pre id="p3">Leia modelos/decomposicao.md, caso/demandas.md (demanda D), caso/decisoes-confirmadas.md (seção D) e caso/regras.md. Escreva entregas/rafael/atividade-2/decomposicao.md no modelo, com 3 unidades: U1 escreve a regra da supervisão, U2 propõe três casos de teste a partir de U1, U3 confere os casos contra R1 a R3. Cada unidade com entrada, saída, critério, dependência e quem confere. A saída de U1 deve aparecer como entrada de U2, e a de U2 como entrada de U3. Marque a dúvida que exige decisão do responsável. Registre que a decisão do papel supervisão vale só para a aula 4 e que a especificação e o CLAUDE.md seguem a R3 original. No teste do corte, escreva N/D com motivo. Não invente resultado de execução.</pre>
+      <button data-copy="p3">Copiar pedido</button>
+      <p>Confira: de 2 a 4 partes, cada uma com entrada, saída, critério, dependência e quem confere, e a saída de uma parte como entrada de outra.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="4">
+    <div class="head"><input type="checkbox" id="c4"><div><h2><label for="c4">Revisar <code>CLAUDE.md</code></label></h2><div class="tag">escrito · 5 min para revisar</div></div></div>
+    <div class="body">
+      <p>Como o artefato versionado foi a especificação, o CLAUDE.md é só o item 4, sem v1, v2 e v3. O arquivo já foi escrito. Se quiser refazer, o pedido original está abaixo.</p>
+      <pre id="p4">Leia modelos/CLAUDE-modelo.md, caso/regras.md e aulas/aula-6/demonstracao/ato-2/CLAUDE.md. Escreva entregas/rafael/atividade-2/CLAUDE.md para o projeto Fila Clara com as seções do modelo: finalidade, fontes e convenções, como conferir, limites, quando faltar informação e manutenção. Tem de ter a fonte das regras (caso/regras.md, sem copiar as regras), 1 forma de conferir com resultado esperado e 1 limite. Sem prazo, sem tarefa do dia e sem texto de orientação do modelo. Inclua responsável e o evento que exige revisão.</pre>
+      <button data-copy="p4">Copiar pedido</button>
+      <p class="warn">Atenção: um CLAUDE.md dentro de <code>atividade-2/</code> pode ser carregado pelo Claude Code quando ele trabalha nessa pasta. Isso é esperado, mas lembre disso ao pedir revisões lá.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="5">
+    <div class="head"><input type="checkbox" id="c5"><div><h2><label for="c5">Medir as 4 páginas dos itens 1 a 4</label></h2><div class="tag">medido: 5,7 páginas · excedente aceito por você</div></div></div>
+    <div class="body">
+      <p>Os itens 1 a 4 (<code>especificacao.md</code>, <code>decomposicao.md</code>, <code>contexto.md</code>, <code>CLAUDE.md</code>) somam até 4 páginas. Histórico e evidências curtas ficam fora. Conte as palavras (PowerShell, na raiz do kit):</p>
+      <pre id="p5">Get-ChildItem entregas\rafael\atividade-2\*.md | Where-Object { $_.Name -in 'especificacao.md','decomposicao.md','contexto.md','CLAUDE.md' } | ForEach-Object { "{0}: {1} palavras" -f $_.Name, (Get-Content $_.FullName -Raw | Measure-Object -Word).Words }</pre>
+      <button data-copy="p5">Copiar comando</button>
+      <p class="warn">Medido: os 4 arquivos têm cerca de 2.500 palavras e dão uns 5,7 páginas A4 (Edge, margem de 2 cm, fonte de 11 pt). O limite é 4 páginas. Decisão sua: manter o excedente de cerca de 30%, porque os textos ficaram completos. Só o enunciado cita o limite; o critério de pronto não.</p>
+      <p class="note">Regra prática: com tabelas, uma página A4 leva uns 400 a 450 palavras. Para 4 páginas, fique abaixo de uns 1.700 palavras. Confirme abrindo os arquivos no Word ou numa visualização de Markdown. Se passar, corte primeiro a seção "Técnica escolhida" e o exemplo de saída da especificação.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="6">
+    <div class="head"><input type="checkbox" id="c6"><div><h2><label for="c6">Conferir que <code>v2/</code> e <code>v3/</code> mudam o conteúdo</label></h2><div class="tag">2 min</div></div></div>
+    <div class="body">
+      <p>Renomear arquivo não conta. Confirme que v1, v2 e v3 são diferentes entre si:</p>
+      <pre id="p6">git diff --no-index --stat entregas/rafael/atividade-2/v1/especificacao.md entregas/rafael/atividade-2/v2/especificacao.md
+git diff --no-index --stat entregas/rafael/atividade-2/v2/especificacao.md entregas/rafael/atividade-2/v3/especificacao.md</pre>
+      <button data-copy="p6">Copiar comandos</button>
+      <p class="note">Cada comando deve mostrar linhas alteradas. Se a saída vier vazia, os dois arquivos são iguais.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="7">
+    <div class="head"><input type="checkbox" id="c7"><div><h2><label for="c7">Conferir o critério de pronto</label></h2><div class="tag">10 min</div></div></div>
+    <div class="body">
+      <p>Estado dos 11 itens do enunciado, hoje. "Pronto" quer dizer que o texto existe: confira se concorda.</p>
+      <table>
+        <tr><th>Item</th><th>Estado</th></tr>
+        <tr><td>especificacao.md tem critérios normal, fronteira e exclusão, com a forma de conferir</td><td class="s ok">pronto</td></tr>
+        <tr><td>especificacao.md nomeia a técnica, o resultado que motivou e 1 situação em que não ajuda</td><td class="s ok">pronto</td></tr>
+        <tr><td>decomposicao.md tem de 2 a 4 partes, e a saída de uma é entrada de outra</td><td class="s ok">pronto</td></tr>
+        <tr><td>cada parte tem entrada, saída, critério, dependência e quem confere</td><td class="s ok">pronto</td></tr>
+        <tr><td>contexto.md compara 2 condições ou mais, com qualidade, tempo e consumo, ou N/D com motivo</td><td class="s ok">pronto</td></tr>
+        <tr><td>CLAUDE.md tem fonte das regras, 1 forma de conferir e 1 limite, sem prazo nem tarefa do dia</td><td class="s ok">pronto</td></tr>
+        <tr><td>historico.md tem as linhas v1, v2 e v3, com mudança, motivo, revisor e conferência</td><td class="s ok">pronto</td></tr>
+        <tr><td>v2/ e v3/ mudam o conteúdo da versão anterior</td><td class="s ok">pronto (confirme no passo 6)</td></tr>
+        <tr><td>verificacao.md tem normal, fronteira e exclusão, com antes e depois</td><td class="s ok">pronto</td></tr>
+        <tr><td>verificacao.md informa pedido, saída, modelo, data, origem, contribuição da IA e limite</td><td class="s ok">pronto</td></tr>
+        <tr><td>nenhuma medida ausente aparece como número</td><td class="s ok">pronto (tempo e consumo em N/D)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="step" data-id="8">
+    <div class="head"><input type="checkbox" id="c8"><div><h2><label for="c8">Guardar no Git e no fork</label></h2><div class="tag">opcional, mas protege o trabalho · 3 min</div></div></div>
+    <div class="body">
+      <p>Na raiz do kit. A branch <code>main</code> já acompanha o seu fork.</p>
+      <pre id="p8">git add entregas/rafael/atividade-2
+git commit -m "Atividade 2 d13"
+git push</pre>
+      <button data-copy="p8">Copiar comandos</button>
+      <p class="note">Se o Git pedir identidade ou senha, resolva no terminal. O push vai para <code>rfolima/repo_alunos_d13_esia</code>, não para o repositório do professor.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="9">
+    <div class="head"><input type="checkbox" id="c9"><div><h2><label for="c9">Compactar a pasta em .zip</label></h2><div class="tag">2 min</div></div></div>
+    <div class="body">
+      <p>Compacte só a pasta <code>atividade-2</code>, com barras normais nos caminhos (o <code>Compress-Archive</code> do PowerShell 5.1 grava barras invertidas). Na raiz do kit:</p>
+      <pre id="p9">python -I -c "import zipfile,os; z=zipfile.ZipFile('entregas/rafael/atividade-2.zip','w',zipfile.ZIP_DEFLATED); [z.write(os.path.join(r,f), os.path.join(r,f).replace(os.sep,'/').replace('entregas/rafael/','')) for r,_,fs in os.walk('entregas/rafael/atividade-2') for f in fs]; z.close(); print(*zipfile.ZipFile('entregas/rafael/atividade-2.zip').namelist(), sep='\n')"</pre>
+      <button data-copy="p9">Copiar comando</button>
+      <p>O comando lista o que entrou. Confira estes arquivos: <code>especificacao.md</code>, <code>decomposicao.md</code>, <code>contexto.md</code>, <code>CLAUDE.md</code>, <code>historico.md</code>, <code>verificacao.md</code> e as pastas <code>v1/</code>, <code>v2/</code>, <code>v3/</code>.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="10">
+    <div class="head"><input type="checkbox" id="c10"><div><h2><label for="c10">Enviar no Moodle</label></h2><div class="tag">até 30/11/2026, 23h59</div></div></div>
+    <div class="body">
+      <p>Na tarefa "Atividade 2: conjunto final de artefatos", anexe o <code>atividade-2.zip</code> e envie. Não inclua este arquivo HTML.</p>
+    </div>
+  </section>
+
+  <h3>O que você precisa saber para defender o trabalho</h3>
+  <ul>
+    <li>A v3 não mudou a saída da v2: os três casos deram o mesmo resultado antes e depois. A mudança tornou o critério C5 conferível. Está dito no <code>verificacao.md</code>.</li>
+    <li>As execuções do contexto são do professor (06/11/2026, <code>claude-opus-5-5</code>). As do antes e depois foram rodadas aqui, com subagentes que declararam <code>claude-sonnet-5-5</code>, uma execução por condição.</li>
+    <li>Tempo e consumo não foram medidos: N/D, nunca zero.</li>
+  </ul>
+
+  <button class="reset" id="reset">Limpar marcações</button>
+</main>
+
+<script>
+(function () {
+  var KEY = "d13-atividade2-passos";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+
+  function save() {
+    var s = {};
+    boxes.forEach(function (b) { s[b.id] = b.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.closest(".step").classList.toggle("done", b.checked);
+      if (b.checked) done++;
+    });
+    document.getElementById("fill").style.width = (100 * done / boxes.length) + "%";
+    document.getElementById("count").textContent = done + " de " + boxes.length + " passos feitos";
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function () { save(); render(); });
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+      var old = btn.textContent;
+      function ok() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = old; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { btn.textContent = "Selecione e copie"; });
+      } else { btn.textContent = "Selecione e copie"; }
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    save(); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
